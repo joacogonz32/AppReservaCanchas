@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings (may contain personal data)
+.claude/settings.local.json
+
+# Editor and OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Folder created by a VS Code extension, not part of the project
+.github/modernize/
+
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+frontend/coverage/
+
+# E2E (Playwright)
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+
+# Logs
+*.log
