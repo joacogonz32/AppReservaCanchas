@@ -84,8 +84,9 @@ specify init --here --integration claude --script ps --force
 - Si algún día lo reinstalás, hacé antes una copia de `.specify/memory/constitution.md`:
   `specify init` puede reemplazarla por su plantilla vacía.
 
-**Pendiente, una sola vez:** abrí Claude Code en la carpeta (`claude`) y sincronizá las
-plantillas con la constitución:
+**Plantillas sincronizadas (hecho el 2026-12-11).** Las plantillas de `.specify/templates/` ya
+están alineadas con la constitución. Si alguna vez reinstalás Spec Kit o cambia la constitución
+de forma importante, se vuelven a sincronizar con este prompt:
 
 ````text
 /speckit-constitution La constitución en .specify/memory/constitution.md ya está completa (versión 1.0.0). No cambies su contenido ni su versión. Solo alineá las plantillas de .specify/templates/ (plan, spec y tasks) con ella: el Constitution Check del plan tiene que verificar la "Verificación" de cada principio I a X, el alcance de la sección 7, la tabla "RN → test" y que el checkpoint de decisiones (sección 16.3) se haya hecho. Informá qué plantillas cambiaste.

@@ -9,9 +9,11 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Tests are MANDATORY in this project (constitution Principle VI). Every business rule (RN-xx) listed in the plan's "RN → test" table needs at least one test task, including its edge cases. Backend service coverage must stay ≥ 80 %.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+**Language**: Write task descriptions in Spanish; code identifiers, paths and commit messages stay in English (Principle VIII).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -21,10 +23,11 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Backend**: `backend/src/main/java/<base-package>/<module>/`, tests in `backend/src/test/java/<base-package>/<module>/`, migrations in `backend/src/main/resources/db/migration/`
+- **Frontend**: `frontend/src/` (generated API client in `frontend/src/api/`), tests next to the code (`*.test.tsx`)
+- **E2E**: `e2e/`
+- **Infrastructure**: `compose.yaml`, `compose.dev.yaml`, `.env.example`, `backend/Dockerfile`, `frontend/Dockerfile`, `.github/workflows/`
+- Use the exact paths of plan.md (constitution §11)
 
 <!--
   ============================================================================
@@ -50,8 +53,8 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Add dependencies and configuration needed by this feature in backend/pom.xml and frontend/package.json
+- [ ] T003 [P] Add new environment variables to .env.example and compose files
 
 ---
 
@@ -63,12 +66,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Create Flyway migration V<n>__<description>.sql in backend/src/main/resources/db/migration/ (tables, constraints and indexes of data-model.md)
+- [ ] T005 [P] Create JPA entities and repositories shared by all stories
+- [ ] T006 [P] Add authorization rules for the new endpoints (role per endpoint)
+- [ ] T007 Regenerate the TypeScript API client from the OpenAPI spec
+- [ ] T008 Add Problem Details error mapping for the new business errors (Spanish messages)
+- [ ] T009 Inject Clock where the feature depends on the current time
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -80,19 +83,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (MANDATORY - Principle VI) ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Web/contract test for [endpoint] in backend/src/test/java/<base-package>/<module>/[Name]ControllerTest.java
+- [ ] T011 [P] [US1] Integration test (Testcontainers) for [user journey] in backend/src/test/java/<base-package>/<module>/[Name]IntegrationTest.java
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T012 [P] [US1] Create [Entity1] entity in backend/src/main/java/<base-package>/<module>/[Entity1].java
+- [ ] T013 [P] [US1] Create [Entity2] entity in backend/src/main/java/<base-package>/<module>/[Entity2].java
+- [ ] T014 [US1] Implement [Service] in backend/src/main/java/<base-package>/<module>/[Name]Service.java (depends on T012, T013)
+- [ ] T015 [US1] Implement [endpoint/screen] in backend/src/main/java/<base-package>/<module>/[Name]Controller.java and frontend/src/features/[feature]/
 - [ ] T016 [US1] Add validation and error handling
 - [ ] T017 [US1] Add logging for user story 1 operations
 
@@ -106,16 +109,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (MANDATORY - Principle VI) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Web/contract test for [endpoint] in backend/src/test/java/<base-package>/<module>/[Name]ControllerTest.java
+- [ ] T019 [P] [US2] Integration test (Testcontainers) for [user journey] in backend/src/test/java/<base-package>/<module>/[Name]IntegrationTest.java
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T020 [P] [US2] Create [Entity] entity in backend/src/main/java/<base-package>/<module>/[Entity].java
+- [ ] T021 [US2] Implement [Service] in backend/src/main/java/<base-package>/<module>/[Name]Service.java
+- [ ] T022 [US2] Implement [endpoint/screen] in backend/src/main/java/<base-package>/<module>/[Name]Controller.java and frontend/src/features/[feature]/
 - [ ] T023 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
@@ -128,16 +131,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (MANDATORY - Principle VI) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Web/contract test for [endpoint] in backend/src/test/java/<base-package>/<module>/[Name]ControllerTest.java
+- [ ] T025 [P] [US3] Integration test (Testcontainers) for [user journey] in backend/src/test/java/<base-package>/<module>/[Name]IntegrationTest.java
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Create [Entity] entity in backend/src/main/java/<base-package>/<module>/[Entity].java
+- [ ] T027 [US3] Implement [Service] in backend/src/main/java/<base-package>/<module>/[Name]Service.java
+- [ ] T028 [US3] Implement [endpoint/screen] in backend/src/main/java/<base-package>/<module>/[Name]Controller.java and frontend/src/features/[feature]/
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -149,14 +152,17 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-**Purpose**: Improvements that affect multiple user stories
+**Purpose**: Improvements that affect multiple user stories and the Definition of Done (constitution §16.2)
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] Authorization tests: each new endpoint rejects the roles that must not access it
+- [ ] TXXX [P] Frontend tests (Vitest + Testing Library) for the new screens
+- [ ] TXXX [P] E2E scenario in e2e/ if the feature changes a key flow (mobile and desktop viewports)
+- [ ] TXXX Verify backend service coverage ≥ 80 % and that Spotless, ESLint and Prettier pass
+- [ ] TXXX Check mobile (375 px) and desktop layouts and basic accessibility (Principle X)
+- [ ] TXXX Update .env.example, README.md and specs/[###-feature-name]/quickstart.md
+- [ ] TXXX Verify `docker compose up --build` from a clean clone: all services healthy, images non-root and within size targets
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Record any new decision in docs/decisiones.md
 
 ---
 
@@ -179,7 +185,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Tests MUST be written and FAIL before implementation
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -199,13 +205,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all tests for User Story 1 together:
+Task: "Web/contract test for [endpoint] in backend/src/test/java/<base-package>/<module>/[Name]ControllerTest.java"
+Task: "Integration test (Testcontainers) for [user journey] in backend/src/test/java/<base-package>/<module>/[Name]IntegrationTest.java"
 
 # Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+Task: "Create [Entity1] entity in backend/src/main/java/<base-package>/<module>/[Entity1].java"
+Task: "Create [Entity2] entity in backend/src/main/java/<base-package>/<module>/[Entity2].java"
 ```
 
 ---
@@ -247,6 +253,6 @@ With multiple developers:
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
 - Verify tests fail before implementing
-- Commit after each task or logical group
+- Commit after each task or logical group (Conventional Commits in English)
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

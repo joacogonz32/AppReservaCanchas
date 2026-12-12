@@ -51,7 +51,7 @@ verificación → PR con squash.
 - [x] Constitución 1.0.0 y registro de decisiones
 - [ ] Herramientas instaladas
 - [x] Spec Kit inicializado (0.12, integración Claude, scripts PowerShell)
-- [ ] Plantillas de Spec Kit sincronizadas con la constitución (guía, paso 2)
+- [x] Plantillas de Spec Kit sincronizadas con la constitución
 - [x] Repositorio público en GitHub con main protegida
 - [ ] Cuentas de prueba de Mercado Pago y Cloudflare
 - [ ] 001-fundaciones

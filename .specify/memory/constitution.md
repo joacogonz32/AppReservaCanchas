@@ -9,8 +9,16 @@ Sync Impact Report
 - Decisiones: tomadas en la sesión de diseño del 2026-12-11 (D-01 a D-80); detalle y
   justificación en docs/decisiones.md. Se reconfirman en el checkpoint de cada funcionalidad
   (§16.3).
-- Plantillas a sincronizar después de `specify init`:
-  .specify/templates/plan-template.md, spec-template.md, tasks-template.md
+- Plantillas sincronizadas con esta constitución (2026-12-11, sin cambiar su contenido ni su
+  versión):
+  ✅ .specify/templates/plan-template.md (Technical Context con el stack de §13, Constitution
+     Check con proceso, alcance y principios I a X, tabla "RN → test", estructura de §11)
+  ✅ .specify/templates/spec-template.md (contenido en español, sin tecnologías, sección
+     "Constitution References" con CU, RN, D y S)
+  ✅ .specify/templates/tasks-template.md (tests obligatorios, rutas del proyecto, tareas de
+     cierre según la definición de terminado)
+  ✅ .specify/templates/checklist-template.md (genérica, sin cambios necesarios)
+  ⚠ .claude/skills/speckit-*/SKILL.md: administradas por Spec Kit; no se modifican.
 - Pendientes: PEND-01 (nombre del producto), PEND-02 (entorno de despliegue definitivo),
   PEND-03 (versiones exactas, se fijan en cada plan).
 -->

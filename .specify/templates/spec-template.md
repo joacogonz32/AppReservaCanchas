@@ -8,6 +8,31 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+<!--
+  PROJECT RULES (AppReservaCanchas constitution):
+  - Write all specification content in Spanish (Principle VIII). Keep the section headings
+    of this template unchanged, because the Spec Kit commands rely on them.
+  - Describe WHAT the system does and WHY. Never name technologies, frameworks, libraries
+    or vendor products (constitution §16.2). Name external services by role ("pasarela de
+    pago", "servidor de email"), not by product.
+  - Stay inside the scope of constitution §7. Anything outside requires an amendment first.
+  - Reference the constitution IDs this feature covers: use cases (CU-xx), business rules
+    (RN-xx), decisions (D-xx) and assumptions (S-xx).
+-->
+
+## Constitution References *(mandatory)*
+
+<!--
+  List the constitution items this feature implements or depends on. The plan uses this
+  list to build the "RN → test" table.
+-->
+
+- **Casos de uso**: [CU-xx, CU-yy]
+- **Reglas de negocio**: [RN-xx, RN-yy]
+- **Decisiones aplicadas**: [D-xx, D-yy] (ver `docs/decisiones.md`; incluir las nuevas del checkpoint)
+- **Supuestos a confirmar**: [S-xx o "ninguno"]
+- **Depende de**: [funcionalidades anteriores, por ejemplo 001-fundaciones]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -21,6 +46,9 @@
   - Tested independently
   - Deployed independently
   - Demonstrated to users independently
+
+  Name the actor with the roles of constitution §3 (anónimo, jugador, empleado,
+  administrador, sistema).
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -72,7 +100,8 @@
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  Fill them out with the right edge cases. Include the boundary examples of the business
+  rules involved (constitution §6) and concurrency cases when two actors act at once.
 -->
 
 - What happens when [boundary condition]?
@@ -82,7 +111,8 @@
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
+  Fill them out with the right functional requirements. When a requirement comes from a
+  business rule, cite it (e.g., "FR-004 (RN-18): ...").
 -->
 
 ### Functional Requirements
@@ -100,6 +130,11 @@
 
 ### Key Entities *(include if feature involves data)*
 
+<!--
+  Use the domain concepts of constitution §2 and §5 (Spanish concept, English code name in
+  parentheses), without implementation details.
+-->
+
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
@@ -107,7 +142,8 @@
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  These must be technology-agnostic and measurable. Align them with the project success
+  criteria of constitution §1.1 (OBJ-01 to OBJ-06) when they apply.
 -->
 
 ### Measurable Outcomes
@@ -123,6 +159,8 @@
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right assumptions based on reasonable defaults
   chosen when the feature description did not specify certain details.
+  Prefer the constitution assumptions (S-xx) and decisions (D-xx) over new ones; list any
+  new assumption so the next decision checkpoint can confirm it.
 -->
 
 - [Assumption about target users, e.g., "Users have stable internet connectivity"]
