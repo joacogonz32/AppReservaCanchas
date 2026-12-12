@@ -1,5 +1,21 @@
 <!--
 Sync Impact Report
+- Versión: 1.0.0 → 1.1.0 (MINOR): nueva sección §16.4 "Ramas e integración" y cambio de dos
+  decisiones (D-55 → D-81, D-56 → D-82; ver docs/decisiones.md).
+- Principios modificados:
+  - VII. Integración y entrega continua: el CI también corre en cada push a `dev` y en los PR
+    a `dev` o a `main`.
+  - VIII. Idioma: commits y PR en español latinoamericano (tipo de Conventional Commits en
+    inglés), antes en inglés.
+- Secciones modificadas: §11 (comentario de workflows), §13 (fila Repositorio), §16.2 (el PR va
+  a `dev`; se reubican las viñetas del ciclo que habían quedado bajo §16.3).
+- Secciones agregadas: §16.4 Ramas e integración.
+- Plantillas: ✅ plan-template.md (fila del principio VIII) · ✅ tasks-template.md (formato de
+  commits) · ✅ spec-template.md y checklist-template.md (sin cambios necesarios).
+- Documentos: ✅ docs/guia-paso-a-paso.md · ✅ docs/contexto-chat.md · ✅ docs/prompts-spec-kit.md
+  · ✅ docs/decisiones.md.
+
+Historial anterior:
 - Versión: (plantilla) → 1.0.0 (ratificación inicial)
 - Principios definidos: I a X (todos nuevos)
 - Secciones: Visión, Glosario, Roles y permisos, Casos de uso, Modelo de dominio, Reglas de
@@ -416,7 +432,8 @@ cobertura.
 
 ### VII. Integración y entrega continua
 
-- **GitHub Actions**. En cada PR: lint, tests, cobertura y build de imágenes, sin publicar.
+- **GitHub Actions**. En cada push a `dev` y en cada PR (a `dev` o a `main`): lint, tests,
+  cobertura y build de imágenes, sin publicar.
 - En `main`: además publica las imágenes en **GHCR** con etiquetas `sha-<commit>` y `main`.
 - En tags `vX.Y.Z`: publica con etiquetas `X.Y.Z` y `X.Y`. `latest` nunca es la única etiqueta.
 - Si falla cualquier chequeo, no se publica nada.
@@ -426,10 +443,11 @@ cobertura.
 ### VIII. Idioma
 
 - **Código en inglés**: clases, variables, métodos, endpoints, tablas y variables de entorno.
-- **Commits y PR en inglés** con Conventional Commits.
+- **Commits y PR en español latinoamericano**, con Conventional Commits: el tipo en inglés y la
+  descripción en español (§16.4).
 - **Interfaz, mensajes al usuario, documentación, specs y esta constitución en español.**
 
-**Verificación:** revisión de nombres y de textos de la interfaz.
+**Verificación:** revisión de nombres, de textos de la interfaz y de los mensajes de commit.
 
 ### IX. Simplicidad
 
@@ -508,7 +526,7 @@ Nombres orientativos; el plan de 001 los fija.
 AppReservaCanchas/
 ├── .specify/                  # Spec Kit: constitución, plantillas, scripts
 ├── .claude/skills/            # Skills /speckit-* (los crea specify init)
-├── .github/workflows/         # ci.yml (PR y main), release.yml (tags)
+├── .github/workflows/         # ci.yml (push a dev, PR y main), release.yml (tags)
 ├── specs/NNN-nombre/          # spec, plan, research, data-model, contracts, quickstart, tasks
 ├── docs/                      # Guía, decisiones, prompts y contexto
 ├── backend/                   # Spring Boot, Maven wrapper, Dockerfile, .dockerignore
@@ -587,7 +605,7 @@ bloqueada, `429` demasiados intentos.
 | Túnel | Cloudflare Tunnel (`cloudflared`) para webhooks en desarrollo y despliegue provisorio |
 | Despliegue provisorio | Docker Compose local + Cloudflare Tunnel |
 | Despliegue definitivo | Dokploy en el VPS de la institución (PEND-02) |
-| Repositorio | GitHub público, GitHub Flow con squash merge |
+| Repositorio | GitHub público; ramas `main` (estable) y `dev` (integración), ver §16.4 |
 | Asistente SDD | Claude Code con Spec Kit |
 
 ## 14. Pendientes
@@ -629,7 +647,14 @@ Valores por defecto razonables que no se discutieron en la sesión de diseño. S
 
 **Checkpoint de decisiones** → `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` →
 `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → verificación manual → PR con
-squash a `main`.
+squash a `dev` (§16.4).
+
+- `/speckit-specify` describe qué y por qué, sin tecnologías.
+- `/speckit-plan` usa el stack de §13 y fija versiones exactas (PEND-03).
+- El **Constitution Check** verifica la Verificación de los principios I a X que apliquen, que
+  no se sale de §7 y que cada RN tocada tiene su test.
+- **Definición de terminado:** CI en verde, `docker compose up` funciona desde un clon limpio,
+  `quickstart.md`, `.env.example` y `README.md` actualizados.
 
 ### 16.3 Checkpoint de decisiones
 
@@ -646,12 +671,22 @@ Antes de especificar cada funcionalidad se hace un checkpoint con el prompt de
 
 No se ejecuta `/speckit-specify` de una funcionalidad sin su checkpoint hecho.
 
-- `/speckit-specify` describe qué y por qué, sin tecnologías.
-- `/speckit-plan` usa el stack de §13 y fija versiones exactas (PEND-03).
-- El **Constitution Check** verifica la Verificación de los principios I a X que apliquen, que
-  no se sale de §7 y que cada RN tocada tiene su test.
-- **Definición de terminado:** CI en verde, `docker compose up` funciona desde un clon limpio,
-  `quickstart.md`, `.env.example` y `README.md` actualizados.
+### 16.4 Ramas e integración
+
+| Rama | Uso | Cómo se integra | Protección |
+|---|---|---|---|
+| `main` | Versión estable y rama por defecto; de acá se publican las imágenes y los tags | Solo por PR desde `dev`, con **merge commit** | PR obligatorio, solo merge commit, sin force push ni borrado |
+| `dev` | Integración del desarrollo | PR con **squash** desde las ramas de funcionalidad, o push directo para cambios chicos | Sin force push ni borrado; se permite push directo |
+| `NNN-nombre` | Una funcionalidad de Spec Kit; se crea desde `dev` | PR con squash a `dev` | — |
+| `chore/…`, `fix/…`, `docs/…` | Cambios fuera de una funcionalidad | PR con squash a `dev` o push directo | — |
+
+- Antes de `/speckit-specify` hay que estar en `dev` actualizada, porque Spec Kit crea la rama
+  de la funcionalidad desde la rama actual.
+- `dev` se pasa a `main` cuando hay una versión estable (como mínimo al cerrar cada
+  funcionalidad) y después se crea el tag `vX.Y.Z` sobre `main`.
+- Los mensajes de commit y los títulos de PR siguen **Conventional Commits** con el tipo en
+  inglés (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `build`) y la descripción
+  en **español latinoamericano**. Ejemplo: `feat: agrega la grilla de reservas del día`.
 
 ## 17. Gobernanza
 
@@ -665,4 +700,4 @@ No se ejecuta `/speckit-specify` de una funcionalidad sin su checkpoint hecho.
 - Las especificaciones, planes y tareas tienen que respetarla; cualquier desvío se justifica en
   el plan.
 
-**Versión**: 1.0.0 | **Ratificada**: 2026-12-11 | **Última modificación**: 2026-12-11
+**Versión**: 1.1.0 | **Ratificada**: 2026-12-11 | **Última modificación**: 2026-12-11

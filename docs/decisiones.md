@@ -126,14 +126,18 @@ qué se eligió, qué se descartó y en qué parte de la constitución impacta.
 |---|---|---|---|---|---|
 | D-53 | División del trabajo | 6 funcionalidades incrementales | 3 grandes; MVP primero | §16.1 | CONFIRMADA |
 | D-54 | Repositorio | Público en GitHub | Privado | §13 | CONFIRMADA |
-| D-55 | Flujo de Git | GitHub Flow con squash merge | Directo a `main` | §16 | CONFIRMADA |
-| D-56 | Idioma de commits y documentación | Commits y PR en inglés; documentación y specs en español | Todo en inglés; todo en español | Principio VIII | CONFIRMADA |
+| D-55 | Flujo de Git | GitHub Flow con squash merge | Directo a `main` | §16 | CAMBIADA por D-81 |
+| D-56 | Idioma de commits y documentación | Commits y PR en inglés; documentación y specs en español | Todo en inglés; todo en español | Principio VIII | CAMBIADA por D-82 |
 | D-64 | Asistente SDD | Claude Code con Spec Kit | Copilot; otros | §13 | CONFIRMADA |
 
 ## Decisiones agregadas en checkpoints
 
-Las decisiones nuevas de cada checkpoint van acá, desde **D-81**, con la funcionalidad en que
-surgieron.
+Las decisiones nuevas de cada checkpoint (o de cambios de configuración del repositorio) van
+acá, desde **D-81**, con la funcionalidad en que surgieron.
 
 | ID | Funcionalidad | Tema | Decisión | Descartado | Impacto | Estado |
 |---|---|---|---|---|---|---|
+| D-81 | — (repositorio) | Flujo de ramas | `main` estable y `dev` de integración. Las funcionalidades salen de `dev` y vuelven por PR con squash; `dev` pasa a `main` por PR con merge commit | GitHub Flow sobre `main`; squash de `dev` a `main`; rebase | §16.4, principio VII | CONFIRMADA (2026-12-11) |
+| D-82 | — (repositorio) | Idioma de commits y PR | Español latinoamericano, con el tipo de Conventional Commits en inglés (`docs: sincroniza…`) | Inglés; todo en español | Principio VIII, §16.4 | CONFIRMADA (2026-12-11) |
+| D-83 | — (repositorio) | Protección de `dev` | Se permite push directo; solo se bloquean el force push y el borrado | PR obligatorio con squash | §16.4 | CONFIRMADA (2026-12-11) |
+| D-84 | — (repositorio) | Rama por defecto | `main` | `dev` | §16.4 | CONFIRMADA (2026-12-11) |

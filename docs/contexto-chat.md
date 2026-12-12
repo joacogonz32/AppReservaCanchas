@@ -36,7 +36,7 @@ Funcionalidades, en orden: 001-fundaciones, 002-cuentas-y-roles,
 003-canchas-horarios-y-bloqueos, 004-reservas, 005-pagos-y-estadisticas,
 006-publicacion-y-despliegue. Ciclo de cada una: checkpoint de decisiones → /speckit-specify →
 /speckit-clarify → /speckit-plan → /speckit-tasks → /speckit-analyze → /speckit-implement →
-verificación → PR con squash.
+verificación → PR con squash a dev → PR con merge commit de dev a main.
 
 ### Cómo quiero que trabajes
 - Respondé en español rioplatense, claro y sin relleno.
@@ -44,15 +44,18 @@ verificación → PR con squash.
 - No tomes decisiones por mí: planteá opciones con tu recomendación y esperá mi respuesta.
   Cuando encuentres casos límite o inconsistencias, planteámelos como decisiones.
 - No agregues funcionalidades fuera del alcance (sección 7).
-- Código, commits y PR en inglés; interfaz, documentación y specs en español.
+- Código en inglés. Commits y PR en español latinoamericano, con el tipo de Conventional Commits
+  en inglés (`feat: agrega …`). Interfaz, documentación y specs en español.
+- Ramas: `main` (estable, solo por PR desde `dev` con merge commit) y `dev` (integración; las
+  funcionalidades salen de `dev` y vuelven por PR con squash).
 - Si tenés acceso a los archivos del repo, leelos en lugar de suponer su contenido.
 
 ### Estado de avance (actualizar a mano)
-- [x] Constitución 1.0.0 y registro de decisiones
+- [x] Constitución (1.1.0) y registro de decisiones
 - [ ] Herramientas instaladas
 - [x] Spec Kit inicializado (0.12, integración Claude, scripts PowerShell)
 - [x] Plantillas de Spec Kit sincronizadas con la constitución
-- [x] Repositorio público en GitHub con main protegida
+- [x] Repositorio público en GitHub con `main` protegida y rama `dev`
 - [ ] Cuentas de prueba de Mercado Pago y Cloudflare
 - [ ] 001-fundaciones
 - [ ] 002-cuentas-y-roles

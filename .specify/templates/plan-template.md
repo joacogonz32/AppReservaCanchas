@@ -76,7 +76,7 @@
 | V. Integridad de reservas y pagos: transacciones, bloqueos, restricciones en la base, `NUMERIC`/`BigDecimal`, historial | | |
 | VI. Calidad y testing: test por cada RN tocada, Testcontainers, `Clock` inyectable, cobertura ≥ 80 %, lint en CI | | |
 | VII. Integración y entrega continua: el CI valida o publica según corresponda | | |
-| VIII. Idioma: código y commits en inglés; interfaz, docs y specs en español | | |
+| VIII. Idioma: código en inglés; commits, PR, interfaz, docs y specs en español | | |
 | IX. Simplicidad: monolito en capas, interfaces para integraciones externas, sin servicios extra | | |
 | X. Producto usable: mobile-first para jugadores, accesibilidad básica, mensajes en español | | |
 
