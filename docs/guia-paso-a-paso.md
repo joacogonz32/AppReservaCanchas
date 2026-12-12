@@ -84,22 +84,32 @@ specify init --here --integration claude --script ps --force
 - Si algún día lo reinstalás, hacé antes una copia de `.specify/memory/constitution.md`:
   `specify init` puede reemplazarla por su plantilla vacía.
 
-**Pendiente, una sola vez:** abrí Claude Code en la carpeta (`claude`) y sincronizá las
-plantillas con la constitución:
+**Plantillas sincronizadas (hecho el 2026-12-11).** Las plantillas de `.specify/templates/` ya
+están alineadas con la constitución. Si alguna vez reinstalás Spec Kit o cambia la constitución
+de forma importante, se vuelven a sincronizar con este prompt:
 
 ````text
-/speckit-constitution La constitución en .specify/memory/constitution.md ya está completa (versión 1.0.0). No cambies su contenido ni su versión. Solo alineá las plantillas de .specify/templates/ (plan, spec y tasks) con ella: el Constitution Check del plan tiene que verificar la "Verificación" de cada principio I a X, el alcance de la sección 7, la tabla "RN → test" y que el checkpoint de decisiones (sección 16.3) se haya hecho. Informá qué plantillas cambiaste.
+/speckit-constitution La constitución en .specify/memory/constitution.md ya está completa. No cambies su contenido ni su versión. Solo alineá las plantillas de .specify/templates/ (plan, spec y tasks) con ella: el Constitution Check del plan tiene que verificar la "Verificación" de cada principio I a X, el alcance de la sección 7, la tabla "RN → test" y que el checkpoint de decisiones (sección 16.3) se haya hecho. Informá qué plantillas cambiaste.
 ````
 
 Revisá el diff con `git diff`: si tocó la constitución, descartá ese cambio
-(`git restore .specify/memory/constitution.md`). Hacé ese cambio en una rama con PR, como todo
-lo demás (`main` está protegida).
+(`git restore .specify/memory/constitution.md`). Hacé ese cambio en una rama que salga de
+`dev`, como todo lo demás.
 
-## Paso 3: repositorio
+## Paso 3: repositorio y ramas
 
 El repositorio público es https://github.com/joacogonz32/AppReservaCanchas y ya tiene la
-descripción, los topics, solo *squash merge*, borrado automático de ramas y `main` protegida
-(no se puede pushear directo: todo entra por PR, D-55).
+descripción, los topics y el borrado automático de ramas mergeadas. Trabaja con dos ramas
+(constitución §16.4, decisiones D-81 a D-84):
+
+| Rama | Para qué | Cómo entra el código |
+|---|---|---|
+| `main` | Versión estable, rama por defecto, publica imágenes y tags | Solo por PR desde `dev` con **merge commit**; no admite push directo |
+| `dev` | Integración del desarrollo | PR con **squash** desde una rama de funcionalidad, o push directo para cambios chicos |
+
+```
+NNN-funcionalidad ──PR squash──► dev ──PR merge commit──► main ──tag vX.Y.Z
+```
 
 En otra computadora:
 
@@ -107,7 +117,12 @@ En otra computadora:
 gh auth login
 gh repo clone joacogonz32/AppReservaCanchas
 cd AppReservaCanchas
+git checkout dev
 ```
+
+Los commits y los PR van en **español latinoamericano**, con el tipo de Conventional Commits en
+inglés: `feat: agrega la grilla del día`, `fix: corrige el cálculo del último turno`,
+`docs: actualiza la guía`, `chore: …`, `test: …`, `ci: …`.
 
 Para que tu email personal no aparezca en los commits públicos, configurá en el repo el email
 *noreply* de GitHub (lo ves en GitHub → Settings → Emails):
@@ -117,8 +132,8 @@ git config user.name "Joaquin"
 git config user.email "<id>+joacogonz32@users.noreply.github.com"
 ```
 
-Cuando exista el CI (funcionalidad 001), sumá a la protección de `main` la regla "Require status
-checks to pass" con el workflow de CI.
+Cuando exista el CI (funcionalidad 001), sumá al ruleset `protect-main` la regla "Require
+status checks to pass" con el workflow de CI.
 
 ## Paso 4: cuentas externas
 
@@ -153,8 +168,9 @@ Usá **una sesión nueva de Claude Code por funcionalidad**.
      de seguir);
    - te da el prompt de `/speckit-specify` ajustado.
 
-2. **Especificar:** `/speckit-specify <prompt>` (crea la rama `NNN-nombre` y `spec.md`).
-   Revisá que no nombre tecnologías.
+2. **Especificar:** primero poné `dev` al día (`git checkout dev; git pull`), porque Spec Kit
+   crea la rama de la funcionalidad desde la rama actual. Después `/speckit-specify <prompt>`
+   (crea la rama `NNN-nombre` y `spec.md`). Revisá que no nombre tecnologías.
 
 3. **Aclarar:** `/speckit-clarify`. Respondé lo que pregunte; acá también se confirman los
    supuestos S-xx de la constitución que toquen esta funcionalidad. Si surge algo que cambia una
@@ -184,16 +200,22 @@ Usá **una sesión nueva de Claude Code por funcionalidad**.
    Los servicios tienen que llegar a *healthy*. Seguí el `quickstart.md` de la funcionalidad. En
    desarrollo: `docker compose -f compose.dev.yaml up -d` y backend y frontend desde el IDE.
 
-10. **Integrar:**
+10. **Integrar en `dev`:**
     ```powershell
     git add .
-    git commit -m "feat: <summary>"
+    git commit -m "feat: <resumen en español>"
     git push -u origin <rama>
-    gh pr create --fill
+    gh pr create --base dev --fill
     ```
-    Esperá el CI en verde, hacé *squash merge* y volvé a `main` (`git checkout main; git pull`).
+    Esperá el CI en verde, hacé *squash merge* y volvé a `dev` (`git checkout dev; git pull`).
 
-11. Actualizá "Estado de avance" en `docs/contexto-chat.md`.
+11. **Pasar a `main`** cuando la funcionalidad esté cerrada y estable:
+    ```powershell
+    gh pr create --base main --head dev --title "release: <resumen en español>" --body "<qué incluye>"
+    ```
+    Mergealo con **merge commit** (es el único método permitido en `main`).
+
+12. Actualizá "Estado de avance" en `docs/contexto-chat.md`.
 
 ## Paso 6: despliegue provisorio (Compose + Cloudflare Tunnel)
 
@@ -219,8 +241,9 @@ Lo define en detalle la funcionalidad 006. En resumen:
 ## Paso 8: versión 1.0.0
 
 1. Elegí el nombre definitivo (PEND-01), registralo y enmendá la constitución.
-2. Con todo en `main`:
+2. Pasá `dev` a `main` por PR con merge commit y, con todo en `main`:
    ```powershell
+   git checkout main; git pull
    git tag v1.0.0
    git push origin v1.0.0
    ```

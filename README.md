@@ -58,7 +58,8 @@ Navegador ──HTTPS──► frontend (Nginx: SPA + proxy /api) ──► back
 
 El proyecto sigue **Spec-Driven Development** con [GitHub Spec Kit](https://github.com/github/spec-kit)
 y Claude Code. Cada funcionalidad pasa por un checkpoint de decisiones, especificación, plan,
-tareas e implementación, y se integra por pull request.
+tareas e implementación; se integra en `dev` por pull request y pasa a `main` en cada versión
+estable.
 
 | # | Funcionalidad | Estado |
 |---|---|---|
